@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水色偶像養成計畫 — 兔兔 Debut Diary</title>
+<link rel="stylesheet" href="css/style.css?v=22">
+</head>
+<body>
+<div id="wrap">
+  <div id="game">
+
+    <!-- 背景 / 角色 / CG -->
+    <div id="bg" class="layer"></div>
+    <div id="charas" class="layer"></div>
+    <div id="cg" class="layer hidden"></div>
+    <div id="sparkle" class="layer"></div>
+
+    <!-- 頂部資訊列 -->
+    <div id="topbar" class="hidden">
+      <div class="date cal" id="tb-cal"></div>
+      <div class="pill"><i class="p-ic coin" data-icon="coin"></i><span id="tb-money">0</span></div>
+      <div class="pill"><i class="p-ic fan" data-icon="heart"></i>粉絲 <span id="tb-fans">0</span></div>
+      <div class="pill small" id="tb-left"></div>
+    </div>
+
+    <!-- 標題畫面 -->
+    <section id="scr-title" class="screen">
+      <div class="title-box">
+        <div class="title-sub">TUTU DEBUT DIARY</div>
+        <h1>水色偶像<br>養成計畫</h1>
+        <div class="title-tag">— 和兔兔一起，走向星海巨蛋的一年 —</div>
+        <div class="menu">
+          <button class="primary" data-act="new" data-ic="star">開始新遊戲</button>
+          <button data-act="load" data-ic="book">讀取存檔</button>
+          <button data-act="gallery" data-ic="crown">結局收集</button>
+          <button data-act="settings" data-ic="gear">設定</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主畫面 -->
+    <section id="scr-hub" class="screen hidden">
+      <div id="hub-talk" title="點兔兔說話"></div>
+      <div id="status-panel" class="glass">
+        <div class="sp-head">水瀨兔兔 <small>水色擔當・16歲</small></div>
+        <div id="stat-bars"></div>
+        <div class="sp-cond" id="cond-bars"></div>
+        <div class="sp-items" id="equip-list"></div>
+      </div>
+      <div id="hub-menu">
+        <button class="big primary" data-act="schedule" data-ic="calendar">排行程</button>
+        <button data-act="shop" data-ic="bag">商店</button>
+        <button data-act="save" data-ic="save">存檔</button>
+        <button data-act="load" data-ic="book">讀檔</button>
+        <button data-act="settings" data-ic="gear">設定</button>
+        <button data-act="title" data-ic="home">標題</button>
+      </div>
+    </section>
+
+    <!-- 排行程 -->
+    <section id="scr-schedule" class="screen hidden">
+      <div class="sched2">
+        <aside class="glass planner">
+          <div class="pl-head">
+            <div class="pl-month"><span class="pl-ring"></span><span class="pl-ring r2"></span><small>MONTH</small><b id="sched-month">4</b></div>
+            <div class="pl-tt"><h2 id="sched-title">4月的行程</h2><p id="sched-left"></p></div>
+          </div>
+          <div class="sched-slots" id="sched-slots"></div>
+          <div class="forecast" id="sched-forecast"></div>
+          <div class="pl-tip" id="sched-tip"></div>
+          <div class="sched-foot">
+            <button data-act="back" data-ic="back">返回</button>
+            <button class="primary" data-act="go" id="sched-go" data-ic="sparkle" disabled>開始這個月！</button>
+          </div>
+        </aside>
+        <div class="glass picker">
+          <div class="tabs" id="sched-tabs">
+            <button data-cat="lesson" class="on t-lesson" data-ic="note">課程</button>
+            <button data-cat="work" class="t-work" data-ic="mic">工作</button>
+            <button data-cat="rest" class="t-rest" data-ic="cup">休息・外出</button>
+            <span class="tabs-hint" id="sched-hint"></span>
+          </div>
+          <div class="cards" id="sched-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商店 -->
+    <section id="scr-shop" class="screen hidden">
+      <div class="glass shop">
+        <h2><span class="ic h-ic" data-icon="bag"></span>星海購物中心 <small><i class="p-ic coin" data-icon="coin"></i>持有 ¥<span id="shop-money"></span></small></h2>
+        <div class="cards" id="shop-cards"></div>
+        <div class="sched-foot"><div></div><button class="primary" data-act="back" data-ic="back">離開</button></div>
+      </div>
+    </section>
+
+    <!-- 對話框 -->
+    <div id="dialog" class="hidden">
+      <div id="d-name"></div>
+      <div id="d-text"></div>
+      <div id="d-next">▼</div>
+      <div id="d-tools">
+        <button data-act="log" data-ic="log">LOG</button>
+        <button data-act="auto" id="btn-auto" data-ic="play">AUTO</button>
+        <button data-act="skip" id="btn-skip" data-ic="ff">SKIP</button>
+      </div>
+    </div>
+    <div id="choices" class="hidden"></div>
+
+    <!-- 行程進行中 -->
+    <div id="banner" class="hidden">
+      <div class="b-slot" id="b-slot"></div>
+      <div class="b-name" id="b-name"></div>
+      <div class="b-bar"><div id="b-fill"></div></div>
+    </div>
+    <div id="result" class="hidden glass"></div>
+
+    <!-- 舞台判定 -->
+    <div id="stage-meter" class="hidden glass">
+      <div class="sm-title" id="sm-title"></div>
+      <div class="sm-bar"><div id="sm-fill"></div><div id="sm-marks"></div></div>
+      <div class="sm-score" id="sm-score"></div>
+    </div>
+
+    <!-- 彈窗 -->
+    <div id="modal" class="hidden"><div class="glass modal-box" id="modal-box"></div></div>
+    <div id="toast" class="hidden"></div>
+    <div id="fade" class="hidden"></div>
+  </div>
+</div>
+
+<script src="js/config.js?v=22"></script>
+<script src="js/data.js?v=22"></script>
+<script src="js/voice.js?v=22"></script>
+<script src="js/fx.js?v=22"></script>
+<script src="js/game.js?v=22"></script>
+</body>
+</html>

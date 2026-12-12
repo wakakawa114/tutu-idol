@@ -1,0 +1,7 @@
+.env
+.DS_Store
+# 公開專案只放遊戲本體
+tools/
+PROMPTS.md
+assets/bgm_src/
+*.tmp
