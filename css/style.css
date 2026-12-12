@@ -727,3 +727,8 @@ button.primary::before{opacity:.7;
 #hub-sys button:hover::after{opacity:1;transform:translate(-50%,0) scale(1)}
 #game.on-hub #topbar{right:262px}
 #game.on-hub #status-panel{top:86px}
+/* 色帶斜切以中心為基準，才會和文字、光圈對齊 */
+.sp-band{transform-origin:50% 50%}
+/* 圖示圓圈永遠置中（避免外層的 span 規則把它改成 flex，符號偏到一邊） */
+.ic{display:grid!important;place-items:center!important;gap:0!important;padding:0!important;line-height:0}
+.ic > svg,.ic > i{grid-area:1/1}
