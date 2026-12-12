@@ -5,3 +5,4 @@ tools/
 PROMPTS.md
 assets/bgm_src/
 *.tmp
+voice-compare/

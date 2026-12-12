@@ -701,3 +701,21 @@ button.primary::before{opacity:.7;
 .date.cal.flip .cal-info{animation:calIn .6s .2s both ease-out}
 @keyframes calFlip{0%{transform:rotate(-4deg) rotateX(90deg)}60%{transform:rotate(-4deg) rotateX(-18deg)}100%{transform:rotate(-4deg)}}
 @keyframes calIn{from{opacity:0;transform:translateX(-10px)}}
+
+/* ===== 主畫面功能列：放到底端 ===== */
+#hub-menu{left:50%;right:auto;top:auto;bottom:14px;transform:translateX(-50%);width:auto;flex-direction:row;align-items:flex-end;gap:10px;
+  padding:10px 16px 12px;border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(220,244,255,.72));backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(30,90,150,.25),inset 0 0 0 2px rgba(255,255,255,.85)}
+#hub-menu [data-act="shop"]{order:1}#hub-menu [data-act="save"]{order:2}#hub-menu [data-act="load"]{order:3}
+#hub-menu [data-act="schedule"]{order:4}#hub-menu [data-act="settings"]{order:5}#hub-menu [data-act="title"]{order:6}
+/* 一般按鈕：直式小磚（圖示在上、字在下） */
+#hub-menu button:not(.big){flex-direction:column;justify-content:center;gap:5px;width:92px;height:84px;padding:8px 4px 6px;border-radius:24px;font-size:15px;letter-spacing:1px}
+#hub-menu button:not(.big) .lb{flex:none;padding-right:0}
+#hub-menu button:not(.big) .ic{width:38px;height:38px}
+#hub-menu button:not(.big) .tw{right:10px;top:6px}
+/* 排行程：中間凸起的大膠囊 */
+#hub-menu .big{order:4;height:74px;width:196px;margin:0 8px 6px;font-size:23px;transform-origin:50% 100%}
+#hub-menu .big:not(:hover):not(:active){transform:translateY(-10px)}
+#hub-menu .big:hover:not(:disabled){transform:translateY(-13px) scale(1.03)}
+#hub-menu .big:active:not(:disabled){transform:translateY(-6px) scale(.98)}
