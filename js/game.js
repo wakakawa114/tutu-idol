@@ -212,7 +212,7 @@ function bgmTick() {
   for (const L of bgmLayers) {
     if (L.f < L.target) L.f = Math.min(L.target, L.f + L.rate * dt);
     else if (L.f > L.target) L.f = Math.max(L.target, L.f - L.rate * dt);
-    L.el.volume = Math.max(0, Math.min(1, Math.sin(L.f * Math.PI / 2) * SETTINGS.bgm));   // 等功率曲線，交叉時不凹陷
+    L.el.volume = opOn ? 0 : Math.max(0, Math.min(1, Math.sin(L.f * Math.PI / 2) * SETTINGS.bgm));   // 等功率曲線，交叉時不凹陷
     const d = L.el.duration;
     if (!L.spawned && L.target > 0 && d && L.el.currentTime > d - BGM_XF) {
       L.spawned = true; L.target = 0; L.rate = 1 / BGM_XF;
@@ -1163,4 +1163,44 @@ function makeSparkles() {
     box.appendChild(s);
   }
 }
+/* ---------- 開場 OP ---------- */
+let opOn = false;
+const OP_KEY = 'tutu_op_seen';
+function opSeen() { try { return localStorage.getItem(OP_KEY) === '1'; } catch { return true; } }
+function openOp(autoplay) {
+  const box = $('#op'), v = $('#op-video');
+  opOn = true;
+  bgmLayers.forEach(L => { L.el.volume = 0; });
+  box.classList.remove('hidden', 'out', 'playing');
+  $('#op-skip').classList.add('hidden');
+  if (autoplay) startOp();
+}
+function startOp() {
+  const box = $('#op'), v = $('#op-video');
+  if (!v.src) v.src = 'assets/op/op.mp4';
+  v.currentTime = 0;
+  v.volume = Math.min(1, Math.max(SETTINGS.bgm * 1.6, 0.5));
+  box.classList.add('playing');
+  $('#op-skip').classList.remove('hidden');
+  v.play().catch(() => closeOp());
+}
+function closeOp() {
+  const box = $('#op'), v = $('#op-video');
+  if (box.classList.contains('hidden') || box.classList.contains('out')) return;
+  try { localStorage.setItem(OP_KEY, '1'); } catch {}
+  v.pause();
+  box.classList.add('out');
+  opOn = false;
+  if (bgmBlocked) { bgmBlocked = false; bgmLayers.forEach(L => L.el.play().catch(() => {})); }
+  setTimeout(() => { box.classList.add('hidden'); box.classList.remove('out', 'playing'); }, 650);
+}
+$('#op .op-play').addEventListener('click', startOp);
+$('#op .op-later').addEventListener('click', closeOp);
+$('#op-skip').addEventListener('click', closeOp);
+$('#op-video').addEventListener('ended', closeOp);
+$('#op-video').addEventListener('error', () => { if (opOn) closeOp(); });
+$('#btn-op').addEventListener('click', () => openOp(true));
+document.addEventListener('keydown', e => { if (opOn && e.key === 'Escape') closeOp(); });
+
 fit(); FX.init(); applySettings(); decorate(); makeSparkles(); enterTitle();
+if (!opSeen()) openOp(false);

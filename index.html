@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>水色偶像養成計畫 — 兔兔 Debut Diary</title>
-<link rel="stylesheet" href="css/style.css?v=30">
+<link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
 <div id="wrap">
@@ -36,6 +36,9 @@
           <button data-act="gallery" data-ic="crown">結局收集</button>
           <button data-act="settings" data-ic="gear">設定</button>
         </div>
+      </div>
+      <div id="title-sys">
+        <button class="deco" id="btn-op" aria-label="觀看 OP"><span class="ic"><i data-icon="play"></i></span></button>
       </div>
     </section>
 
@@ -129,14 +132,24 @@
     <div id="modal" class="hidden"><div class="glass modal-box" id="modal-box"></div></div>
     <div id="toast" class="hidden"></div>
     <div id="fade" class="hidden"></div>
+
+    <!-- 開場 OP -->
+    <div id="op" class="hidden">
+      <video id="op-video" playsinline preload="none" poster="assets/op/op_poster.jpg"></video>
+      <div id="op-start">
+        <button class="op-play"><span class="op-tri"></span>播放開場 OP</button>
+        <button class="op-later">先跳過</button>
+      </div>
+      <button id="op-skip" class="hidden">跳過 ▸▸</button>
+    </div>
   </div>
 </div>
 
-<script src="js/config.js?v=30"></script>
-<script src="js/data.js?v=30"></script>
-<script src="js/voice.js?v=30"></script>
-<script src="js/fx.js?v=30"></script>
-<script src="js/game.js?v=30"></script>
-<script src="js/camp.js?v=30"></script>
+<script src="js/config.js?v=31"></script>
+<script src="js/data.js?v=31"></script>
+<script src="js/voice.js?v=31"></script>
+<script src="js/fx.js?v=31"></script>
+<script src="js/game.js?v=31"></script>
+<script src="js/camp.js?v=31"></script>
 </body>
 </html>
