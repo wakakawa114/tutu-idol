@@ -673,7 +673,7 @@ function renderSchedule(popSlot = -1) {
   $('#sched-slots').innerHTML = plan.map((id, i) => {
     const a = id && D.actions.find(x => x.id === id);
     const locked = i < S.forcedRest;
-    return `<div class="slot2 ${a ? 'filled cat-' + a.cat : ''} ${i === next ? 'next' : ''} ${locked ? 'forced' : ''} ${i === popSlot ? 'pop' : ''}" data-i="${i}">
+    return `<div class="slot2 ${a ? 'filled cat-' + a.cat : ''} ${i === next ? 'next' : ''} ${locked ? 'forced' : ''} ${i === popSlot ? 'sl-pop' : ''}" data-i="${i}">
       <div class="sl-tag">${D.slotNames[i]}</div>
       ${a ? `<div class="sl-thumb" data-bg="${a.loc}"></div>
         <div class="sl-info"><small>${locked ? '強制休養' : D.bgs[a.loc].name}</small><b>${a.name}</b></div>
