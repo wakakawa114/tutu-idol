@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>水色偶像養成計畫 — 兔兔 Debut Diary</title>
-<link rel="stylesheet" href="css/style.css?v=23">
+<link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
 <div id="wrap">
@@ -49,12 +49,14 @@
         <div class="sp-items" id="equip-list"></div>
       </div>
       <div id="hub-menu">
-        <button class="big primary" data-act="schedule" data-ic="calendar">排行程</button>
-        <button data-act="shop" data-ic="bag">商店</button>
-        <button data-act="save" data-ic="save">存檔</button>
-        <button data-act="load" data-ic="book">讀檔</button>
-        <button data-act="settings" data-ic="gear">設定</button>
-        <button data-act="title" data-ic="home">標題</button>
+        <button class="hub-shop" data-act="shop"><i class="hs-ic" data-icon="bag"></i><span class="hs-lb">商店<small>SHOP</small></span></button>
+        <button class="hub-go" data-act="schedule"><span class="hg-shine"></span><i class="hg-ic" data-icon="calendar"></i><span class="hg-lb"><small>SCHEDULE</small>排行程</span><i class="hg-arrow" data-icon="chev"></i></button>
+      </div>
+      <div id="hub-sys">
+        <button data-act="save" aria-label="存檔"><i data-icon="save"></i></button>
+        <button data-act="load" aria-label="讀檔"><i data-icon="book"></i></button>
+        <button data-act="settings" aria-label="設定"><i data-icon="gear"></i></button>
+        <button data-act="title" aria-label="回標題"><i data-icon="home"></i></button>
       </div>
     </section>
 
@@ -130,11 +132,11 @@
   </div>
 </div>
 
-<script src="js/config.js?v=23"></script>
-<script src="js/data.js?v=23"></script>
-<script src="js/voice.js?v=23"></script>
-<script src="js/fx.js?v=23"></script>
-<script src="js/game.js?v=23"></script>
-<script src="js/camp.js?v=23"></script>
+<script src="js/config.js?v=24"></script>
+<script src="js/data.js?v=24"></script>
+<script src="js/voice.js?v=24"></script>
+<script src="js/fx.js?v=24"></script>
+<script src="js/game.js?v=24"></script>
+<script src="js/camp.js?v=24"></script>
 </body>
 </html>

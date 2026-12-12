@@ -21,6 +21,7 @@ const ICON_PATHS = {
   crown:    '<path d="M4 8l4 4 4-6 4 6 4-4-1.6 10H5.6z"/><path d="M6 20h12"/>',
   gear:     '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/>',
   calendar: '<rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M12 13.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 15.3l2-.3z" fill="currentColor" stroke="none"/>',
+  chev:     '<path d="M9 5.5l6.5 6.5L9 18.5"/>',
   bag:      '<path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 016 0v1.5"/>',
   save:     '<path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0112 8a3.9 3.9 0 017 2.4C19 15.6 12 20 12 20z"/><path d="M12 4v6M9.5 7.8L12 10.3l2.5-2.5"/>',
   home:     '<path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V20h12V9.8"/><path d="M12 17.5s-2.4-1.5-2.4-3.1a1.2 1.2 0 012.4-.4 1.2 1.2 0 012.4.4c0 1.6-2.4 3.1-2.4 3.1z" fill="currentColor" stroke="none"/>',
@@ -273,7 +274,7 @@ function hideDialog() { $('#dialog').classList.add('hidden'); }
 
 $('#game').addEventListener('click', e => {
   if (!pendingClick) return;
-  if (e.target.closest('button, #modal, #choices, #scr-schedule, #scr-shop, #status-panel, #hub-menu')) return;
+  if (e.target.closest('button, #modal, #choices, #scr-schedule, #scr-shop, #status-panel, #hub-menu, #hub-sys')) return;
   pendingClick();
 });
 document.addEventListener('keydown', e => {
@@ -523,6 +524,7 @@ function updateTop() {
 function showScreen(id) {
   $$('.screen').forEach(s => s.classList.add('hidden'));
   if (id) $('#' + id).classList.remove('hidden');
+  $('#game').classList.toggle('on-hub', id === 'scr-hub');
 }
 
 /* ---------- 標題 ---------- */

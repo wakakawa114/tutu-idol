@@ -702,20 +702,50 @@ button.primary::before{opacity:.7;
 @keyframes calFlip{0%{transform:rotate(-4deg) rotateX(90deg)}60%{transform:rotate(-4deg) rotateX(-18deg)}100%{transform:rotate(-4deg)}}
 @keyframes calIn{from{opacity:0;transform:translateX(-10px)}}
 
-/* ===== 主畫面功能列：放到底端 ===== */
-#hub-menu{left:50%;right:auto;top:auto;bottom:14px;transform:translateX(-50%);width:auto;flex-direction:row;align-items:flex-end;gap:10px;
-  padding:10px 16px 12px;border-radius:30px;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(220,244,255,.72));backdrop-filter:blur(10px);
-  box-shadow:0 10px 30px rgba(30,90,150,.25),inset 0 0 0 2px rgba(255,255,255,.85)}
-#hub-menu [data-act="shop"]{order:1}#hub-menu [data-act="save"]{order:2}#hub-menu [data-act="load"]{order:3}
-#hub-menu [data-act="schedule"]{order:4}#hub-menu [data-act="settings"]{order:5}#hub-menu [data-act="title"]{order:6}
-/* 一般按鈕：直式小磚（圖示在上、字在下） */
-#hub-menu button:not(.big){flex-direction:column;justify-content:center;gap:5px;width:92px;height:84px;padding:8px 4px 6px;border-radius:24px;font-size:15px;letter-spacing:1px}
-#hub-menu button:not(.big) .lb{flex:none;padding-right:0}
-#hub-menu button:not(.big) .ic{width:38px;height:38px}
-#hub-menu button:not(.big) .tw{right:10px;top:6px}
-/* 排行程：中間凸起的大膠囊 */
-#hub-menu .big{order:4;height:74px;width:196px;margin:0 8px 6px;font-size:23px;transform-origin:50% 100%}
-#hub-menu .big:not(:hover):not(:active){transform:translateY(-10px)}
-#hub-menu .big:hover:not(:disabled){transform:translateY(-13px) scale(1.03)}
-#hub-menu .big:active:not(:disabled){transform:translateY(-6px) scale(.98)}
+/* ===== 主畫面：右下主要行動 + 右上系統圖示 ===== */
+#hub-menu{left:auto;right:28px;top:auto;bottom:26px;transform:none;width:auto;flex-direction:row;align-items:center;gap:14px;padding:0;background:none;box-shadow:none;backdrop-filter:none}
+#hub-menu button::before,#hub-menu button::after{content:none}
+#hub-menu button{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;align-items:center;font-family:var(--font);
+  transition:transform .2s cubic-bezier(.3,1.5,.5,1),box-shadow .2s,filter .2s}
+/* 商店：白色玻璃膠囊 */
+#hub-menu .hub-shop{height:64px;padding:0 24px 0 10px;gap:10px;border-radius:32px;color:#2a5b82;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(232,247,255,.92));
+  box-shadow:0 10px 24px rgba(30,90,150,.25),inset 0 0 0 2px #fff,inset 0 -3px 0 rgba(120,190,230,.25)}
+.hs-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,#ffb0cf,#ff7aa8);box-shadow:0 3px 8px rgba(255,100,150,.35),inset 0 0 0 2px rgba(255,255,255,.6)}
+.hs-ic svg{width:24px;height:24px;stroke-width:2.4}
+.hs-lb{display:flex;flex-direction:column;line-height:1.05;font-size:19px;font-weight:900;letter-spacing:2px}
+.hs-lb small,.hg-lb small{font-size:10px;font-weight:800;letter-spacing:3px;opacity:.6;font-family:"Avenir Next","Helvetica Neue",var(--font)}
+#hub-menu .hub-shop:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(30,90,150,.3),inset 0 0 0 2px #fff}
+#hub-menu .hub-shop:active{transform:translateY(1px) scale(.98)}
+/* 排行程：主要按鈕，斜切票券形 */
+#hub-menu .hub-go{height:88px;min-width:300px;padding:0 26px 0 18px;gap:14px;color:#fff;overflow:hidden;
+  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);border-radius:6px;
+  background:linear-gradient(115deg,#4fd0ff 0%,#3aa8f0 45%,#7f8cff 100%);
+  filter:drop-shadow(0 12px 22px rgba(40,110,220,.4))}
+#hub-menu .hub-go::marker{content:none}
+.hub-go::after{content:"";position:absolute;inset:5px 7px;border:1.5px solid rgba(255,255,255,.55);clip-path:inherit;pointer-events:none}
+.hg-ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#3aa8f0;flex:none;
+  background:radial-gradient(circle at 35% 30%,#fff,#e6f7ff);box-shadow:0 4px 10px rgba(20,60,160,.3)}
+.hg-ic svg{width:30px;height:30px;stroke-width:2.3}
+.hg-lb{display:flex;flex-direction:column;flex:1;line-height:1.05;font-size:30px;font-weight:900;letter-spacing:5px;text-shadow:0 2px 0 rgba(20,80,170,.35)}
+.hg-lb small{opacity:.85;letter-spacing:4px;margin-bottom:3px}
+.hg-arrow{width:30px;height:30px;color:#fff;opacity:.9;animation:hgNudge 1.6s ease-in-out infinite}
+.hg-arrow svg{width:100%;height:100%;stroke-width:3}
+@keyframes hgNudge{50%{transform:translateX(5px)}}
+.hg-shine{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:hgShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes hgShine{0%,55%{left:-40%}85%,100%{left:120%}}
+#hub-menu .hub-go:hover{transform:translateY(-4px) scale(1.02);filter:drop-shadow(0 16px 26px rgba(40,110,220,.5)) brightness(1.05)}
+#hub-menu .hub-go:active{transform:translateY(1px) scale(.98)}
+/* 右上系統圖示 */
+#hub-sys{position:absolute;top:14px;right:18px;z-index:21;display:flex;gap:8px;padding:5px;border-radius:26px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(8px);box-shadow:0 6px 16px rgba(30,90,150,.18),inset 0 0 0 1.5px rgba(255,255,255,.9)}
+#hub-sys button{position:relative;width:42px;height:42px;border:none;border-radius:50%;display:grid;place-items:center;color:#3f7fae;cursor:pointer;
+  background:linear-gradient(180deg,#fff,#eaf7ff);box-shadow:0 2px 6px rgba(30,90,150,.18);transition:transform .2s cubic-bezier(.3,1.6,.5,1),color .2s,background .2s}
+#hub-sys button svg{width:22px;height:22px;stroke-width:2.3}
+#hub-sys button:hover{transform:translateY(-2px);color:#fff;background:linear-gradient(140deg,#5fd3ff,#3aa8f0)}
+#hub-sys button::after{content:attr(aria-label);position:absolute;top:calc(100% + 8px);left:50%;transform:translate(-50%,-4px);white-space:nowrap;
+  padding:4px 10px;border-radius:10px;background:rgba(30,60,100,.85);color:#fff;font-size:13px;font-weight:700;letter-spacing:1px;opacity:0;pointer-events:none;transition:all .18s}
+#hub-sys button:hover::after{opacity:1;transform:translate(-50%,0)}
+#game.on-hub #topbar{right:232px}
+#game.on-hub #status-panel{top:84px}
