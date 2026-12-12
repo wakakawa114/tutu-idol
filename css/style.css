@@ -732,3 +732,12 @@ button.primary::before{opacity:.7;
 /* 圖示圓圈永遠置中（避免外層的 span 規則把它改成 flex，符號偏到一邊） */
 .ic{display:grid!important;place-items:center!important;gap:0!important;padding:0!important;line-height:0}
 .ic > svg,.ic > i{grid-area:1/1}
+
+/* 行程頁：取消按鈕是真正的 button（觸控裝置也點得到）；右側卡片的「已排」可以按 − 取消 */
+button.sl-x{border:none;padding:0;cursor:pointer;flex:none}
+.ac-count{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 9px}
+.ac-minus{width:20px;height:20px;border:none;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
+  font:900 15px/1 var(--font);color:var(--cat);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .15s cubic-bezier(.3,1.6,.5,1)}
+.ac-minus:hover{transform:scale(1.15);color:#fff;background:#ff8fab}
+#game.on-sched #topbar{display:none}
+#game{touch-action:manipulation}

@@ -525,6 +525,7 @@ function showScreen(id) {
   $$('.screen').forEach(s => s.classList.add('hidden'));
   if (id) $('#' + id).classList.remove('hidden');
   $('#game').classList.toggle('on-hub', id === 'scr-hub');
+  $('#game').classList.toggle('on-sched', id === 'scr-schedule');
 }
 
 /* ---------- 標題 ---------- */
@@ -645,7 +646,7 @@ function actCard(a) {
   return `<div class="card act-card cat-${a.cat} ${ok ? '' : 'locked'}" data-id="${a.id}" title="${a.desc}">
     <div class="ac-thumb" data-bg="${a.loc}">
       <span class="ac-loc">${icon(D.bgs[a.loc].ic || 'home')}${D.bgs[a.loc].name}</span>
-      ${count ? `<span class="ac-count">已排 ×${count}</span>` : ''}
+      ${count ? `<span class="ac-count">已排 ×${count}<button type="button" class="ac-minus" aria-label="取消一個" title="取消一個">−</button></span>` : ''}
       ${boosted ? `<span class="ac-boost">${icon('up')}道具加成</span>` : ''}
       <div class="ac-name"><span class="ac-cat">${icon(CAT_IC[a.cat])}</span>${a.name}</div>
     </div>
@@ -676,7 +677,7 @@ function renderSchedule(popSlot = -1) {
       <div class="sl-tag">${D.slotNames[i]}</div>
       ${a ? `<div class="sl-thumb" data-bg="${a.loc}"></div>
         <div class="sl-info"><small>${locked ? '強制休養' : D.bgs[a.loc].name}</small><b>${a.name}</b></div>
-        ${locked ? `<span class="sl-x lock">${icon('lock')}</span>` : `<span class="sl-x">${icon('close')}</span>`}`
+        ${locked ? `<span class="sl-x lock">${icon('lock')}</span>` : `<button type="button" class="sl-x" aria-label="取消這個行程">${icon('close')}</button>`}`
       : `<div class="sl-empty"><span class="sl-plus">+</span>${i === next ? '從右邊選一個行程' : '未安排'}</div>`}
     </div>`;
   }).join('');
@@ -725,13 +726,21 @@ function renderForecast() {
     <div class="fc-money"><span>${icon('coin')}持有 ¥${fmt(S.money)}</span><span class="${money < 0 ? 'neg' : 'pos'}">${money < 0 ? '-' : '+'}¥${fmt(Math.abs(money))}</span><span class="fc-end">月底約 <b>¥${fmt(end)}</b></span></div>`;
 }
 $('#sched-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b?.dataset.cat) { curCat = b.dataset.cat; renderSchedule(); } });
+function unplan(i) {
+  if (i < S.forcedRest || !plan[i]) return;
+  plan[i] = null; SFX.play('whoosh'); renderSchedule();
+}
 $('#sched-slots').addEventListener('click', e => {
   const s = e.target.closest('.slot2'); if (!s || !s.classList.contains('filled')) return;
-  const i = +s.dataset.i; if (i < S.forcedRest) return;
-  plan[i] = null; SFX.play('whoosh'); renderSchedule();
+  unplan(+s.dataset.i);
 });
 $('#sched-cards').addEventListener('click', e => {
   const c = e.target.closest('.card'); if (!c || c.classList.contains('locked')) return;
+  if (e.target.closest('.ac-minus')) { // 取消這個行程排在最後的一個
+    const i = plan.lastIndexOf(c.dataset.id);
+    if (i >= S.forcedRest) unplan(i);
+    return;
+  }
   const a = D.actions.find(x => x.id === c.dataset.id);
   const i = plan.indexOf(null);
   if (i < 0) return toast('三個旬都排好了！點左邊的行程可以取消', 1800, 'calendar');
