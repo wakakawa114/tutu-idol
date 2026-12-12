@@ -10,6 +10,7 @@ const CONFIG = {
     mode: 'files',
     dir: 'assets/voice/',
     ext: 'mp3',
+    ver: 2,                   // 重做語音後 +1，讓瀏覽器和 Cloudflare 的舊快取失效
     browserFallback: false,   // files 模式找不到檔案時，是否用瀏覽器語音頂替
     // 即時 API 模式的設定（拿到你的 API 文件後再填）
     api: {

@@ -62,7 +62,7 @@ const Voice = (() => {
     }
     // files 模式
     if (missing.has(id)) { if (cfg.browserFallback) browserSpeak(speaker, text); return; }
-    playUrl(`${cfg.dir}${id}.${cfg.ext}`, () => {
+    playUrl(`${cfg.dir}${id}.${cfg.ext}${cfg.ver ? '?v=' + cfg.ver : ''}`, () => {
       missing.add(id);
       if (cfg.browserFallback) browserSpeak(speaker, text);
     });
